@@ -1,0 +1,52 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+}
+header.hero {
+    background-image: url('images/hero-bg.jpg');
+    color: #fff;
+    text-align: center;
+    padding: 100px 20px;
+}
+.hero h1 {
+    font-size: 2.5em;
+}
+.hero button {
+    background-color: #ff4b2b;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+.highlights {
+    text-align: center;
+    padding: 50px 20px;
+}
+.card {
+    display: inline-block;
+    background: #f4f4f4;
+    padding: 20px;
+    margin: 10px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+.sponsors {
+    text-align: center;
+    padding: 50px 20px;
+}
+.sponsor-logos img {
+    width: 100px;
+    margin: 0 15px;
+}
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}

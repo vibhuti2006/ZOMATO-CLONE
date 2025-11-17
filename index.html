@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Zomato_logo.png/768px-Zomato_logo.png"
+    />
+    <title>Zomato</title>
+    <style>
+      header {
+        height: 25rem;
+        font-family: Okra, Helvetica, sans-serif;
+      }
+      #food {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        right: 0px;
+        z-index: -1;
+        height: 28rem;
+        width: 100%;
+      }
+
+      .top-right {
+        display: flex;
+        flex-direction: row;
+        justify-content: end;
+        font-size: 1.2rem;
+      }
+      a {
+        margin-right: 2rem;
+        color: white;
+        text-decoration: none;
+      }
+      a:hover {
+        color: rgb(231, 197, 132);
+      }
+
+      .top-left {
+        display: flex;
+        flex-direction: row;
+        justify-content: start;
+        margin-top: 1.5rem;
+        margin-left: 2.5rem;
+      }
+
+      .zomato {
+        display: flex;
+        justify-content: center;
+        margin-top: 4rem;
+      }
+
+      .tagline {
+        display: flex;
+        justify-content: center;
+        color: white;
+        font-size: 2.5rem;
+      }
+
+      .searchbar {
+        display: flex;
+        flex-direction: row;
+        /* justify-content: center; */
+        background-color: white;
+        margin-top: 1.5rem;
+        padding: 0.5rem;
+        border-radius: 10px;
+        width: 600px;
+        height: 30px;
+        margin-left: auto;
+        margin-right: auto;
+        align-items: center;
+      }
+      pre {
+        color: grey;
+        font-size: 20px;
+      }
+
+      .searchcity {
+        border: 0px;
+        height: 2rem;
+        color: rgb(91, 90, 90);
+      }
+      .search {
+        border: 0px;
+        width: 20rem;
+        height: 2rem;
+      }
+
+      .box-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        /* gap: 1.5rem; */
+        flex-wrap: wrap;
+        margin-left: 2.5rem;
+
+        margin-top: 5rem;
+      }
+      .box img {
+        /* border: 1px solid rgb(41, 40, 40); */
+        width: 22rem;
+        border-radius: 20px;
+      }
+      .box {
+        border: 0.000001rem solid rgb(231, 224, 224);
+        height: 19.8rem;
+        border-radius: 20px;
+        transition: all 0.2s ease-in-out;
+      }
+
+      .text {
+        z-index: 2;
+        height: 6.5rem;
+        border-radius: 0px 0px 18px 18px;
+        background-color: white;
+        position: relative;
+        bottom: 8rem;
+      }
+
+      .head {
+        padding-top: 1rem;
+        padding-left: 1rem;
+        color: rgb(44, 43, 43);
+
+        font-family: Okra, Helvetica, sans-serif;
+        font-size: 20px;
+      }
+
+      .subhead {
+        padding-left: 1rem;
+        font-family: Okra, Helvetica, sans-serif;
+        color: rgb(97, 96, 96);
+        font-weight: lighter;
+      }
+
+      .box:hover {
+        scale: 1.04;
+      }
+
+      .red1 {
+        color: rgb(232, 130, 20);
+        margin-right: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .red1:hover {
+        color: rgb(212, 81, 81);
+      }
+
+      .right {
+        margin-top: 5.7rem;
+        margin-right: 3.2rem;
+      }
+
+      .left {
+        margin-left: 3rem;
+      }
+
+      .collections {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        font-family: Okra, Helvetica, sans-serif;
+        position: relative;
+        bottom: -3rem;
+      }
+      .head2 {
+        font-size: 2.5rem;
+        margin-bottom: 0rem;
+      }
+      .subhead2 {
+        margin-top: 0.5rem;
+        font-size: 1.05rem;
+        color: rgb(109, 105, 105);
+        font-weight: lighter;
+      }
+
+      .box2-conatiner{
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        margin-top: 5rem;
+        margin-left: 2rem;
+        margin-right: 3rem;
+      }
+      
+
+      .box2-container>div{
+        border: 2px solid black;
+
+
+      }
+
+      .CB{
+      
+        border-radius: 0.5rem;
+       }
+     
+
+      .textC{
+        color: rgb(255, 255, 255);
+        position: relative;
+        bottom: 5rem;
+        background-color: rgba(0, 0, 0, 0.598);
+        border-radius: 0.5rem;
+      
+      }
+
+      #h1{
+        font-family: Okra, Helvetica, sans-serif;
+        font-size: 1.25rem;
+        margin-left: 1rem;
+      }
+      #s1{
+        font-family: Okra, Helvetica, sans-serif;
+        font-size: 0.9rem;
+        margin-left: 1rem;
+        position: relative;
+        bottom: 1rem;
+      }
+      .CB2{
+      
+      transition: 0.4s all ease-in-out;
+      }
+
+      .CB2:hover{
+        transform: translateY(-1rem) ;
+      }
+      
+    </style>
+  </head>
+  <body>
+    <header>
+      <img
+        id="food"
+        src="https://b.zmtcdn.com/web_assets/81f3ff974d82520780078ba1cfbd453a1583259680.png"
+        alt="food"
+      />
+      <div class="header-content">
+        <div>
+          <nav class="top-left">
+            <img src="phone.png" width="15px" />
+            <a href="https://www.zomato.com/mobile" target="_blank"
+              ><b>~ Get the App</b></a
+            >
+          </nav>
+
+          <nav class="top-right">
+            <a href="https://www.zomato.com/investor-relations" target="_blank"
+              >Investors Relations</a
+            >
+            <a href="https://www.zomato.com/partner-with-us" target="_blank"
+              >Add restaurant</a
+            >
+            <a href="#" target="_blank">Log in</a>
+            <a href="#" target="_blank">Sign up</a>
+          </nav>
+        </div>
+
+        <div class="zomato">
+          <img
+            src="https://b.zmtcdn.com/web_assets/8313a97515fcb0447d2d77c276532a511583262271.png"
+            width="300px"
+          />
+        </div>
+
+        <div class="tagline">
+          <p>Discover the best food & drinks in <b>Bengaluru</b></p>
+        </div>
+
+        <div class="searchbar">
+          <div>
+            <img
+              src="https://cdn-icons-png.flaticon.com/512/535/535239.png "
+              width="20px"
+            />
+            <select class="searchcity">
+              <option>--Select location--</option>
+
+              <option>Bengaluru</option>
+              <option>Jaipur</option>
+              <option>Kota</option>
+              <option>Alwar</option>
+              <option>Mumbai</option>
+              <option>Kolkata</option>
+            </select>
+          </div>
+          <pre> | </pre>
+
+          <div>
+            <img
+              class="search-img"
+              src="https://static-00.iconduck.com/assets.00/search-icon-2048x2048-cmujl7en.png"
+              width="15px"
+            />
+            <input
+              type="search"
+              class="search"
+              placeholder="Search for restaurant, cuisine or a dish"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="box-container">
+      <a
+        href="https://www.zomato.com/bangalore/order-food-online?delivery_subzone=8928"
+        target="_blank"
+      >
+        <div class="box box1">
+          <img
+            src="https://b.zmtcdn.com/webFrontend/e5b8785c257af2a7f354f1addaf37e4e1647364814.jpeg?output-format=webp&fit=around|402:360&crop=402:360;*,*"
+          />
+          <div class="text text1">
+            <p class="head">Order Online</p>
+            <p class="subhead">Stay home and order to your doorstep</p>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.zomato.com/bangalore/dine-out" target="_blank">
+        <div class="box box2">
+          <img
+            src="https://b.zmtcdn.com/webFrontend/d026b357feb0d63c997549f6398da8cc1647364915.jpeg?output-format=webp&fit=around|402:360&crop=402:360;*,*"
+          />
+          <div class="text text2">
+            <p class="head">Dining</p>
+            <p class="subhead">View the city's favourite dining venues</p>
+          </div>
+        </div>
+      </a>
+
+      <a
+        href="https://www.zomato.com/live/city/bengaluru/events"
+        target="_blank"
+      >
+        <div class="box box3">
+          <img
+            src="https://b.zmtcdn.com/data/o2_assets/371de657644f1b5818fcb5d83387c8c91722851940.png?output-format=webp&fit=around|402:360&crop=402:360;*,*"
+          />
+          <div class="text text3">
+            <p class="head">Live Events</p>
+            <p class="subhead">Discover India's best events & concerts</p>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="collections">
+      <div class="left">
+        <p class="head2">Collections</p>
+        <p class="subhead2">
+          Explore curated lists of top restaurants, cafes, pubs, and bars in
+          Bengaluru, based on trends
+        </p>
+      </div>
+      <div class="right">
+        <a class="red1" href="https://www.zomato.com/bangalore/collections"
+          >All collections in Bengaluru</a
+        >
+        <img
+          class="red2"
+          src="https://www.pngitem.com/pimgs/m/422-4225173_triangle-clipart-small-orange-hd-png-download.png"
+          width="10px"
+        />
+      </div>
+    </div>
+
+    <div class="box2-conatiner">
+
+      <div class="CB2 collection-box1">
+        <img class="CB" src="https://b.zmtcdn.com/data/collections/1abd83e8e4dfd12c6f5f10e2372a31b7_1709810493.png?fit=around|562.5:360&crop=562.5:360;*,*"  width="280rem" height="320rem"/>
+        <div class="textC rooftop">
+            <p id="h1">Best Rooftop Places</p>
+            <p id="s1">51 places    ▶</p>
+        </div>
+    </div>
+
+      <div class="CB2 collection-box2">
+        <img class="CB"
+          src="https://b.zmtcdn.com/data/collections/26663d5efa377704a8783795f32b6167_1727171292.png?fit=around|562.5:360&crop=562.5:360;*,*"
+          width="280rem" height="320rem"
+        />
+        <div class=" textC new-opened">
+            <p id="h1">Newly Opened Places</p>
+            <p id="s1">41 places    ▶</p>
+            </div>
+       
+      </div>
+
+      <div class="CB2 collection-box3">
+        <img class="CB"
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_938J0cP-Xr6xEoOU5LyBdh3ux0uvUpY68w&s" width="280rem" height="320rem"
+        />
+        <div class="textC date">
+            <p id="h1">It's a Date</p>
+            <p id="s1">30 places    ▶</p>
+            </div>
+      </div>
+      <div class="CB2 collection-box4">
+        <img class="CB" src="https://b.zmtcdn.com/data/collections/d374b47698460d6d39589c970d1de6e9_1709812427.png" width="280rem" height="320rem"/>
+        <div class="textC dining">
+            <p id="h1">Best Luxury Dining Places</p>
+            <p id="s1">24 places    ▶</p>
+            </div>
+    </div>
+    </div>
+  </body>
+</html>
